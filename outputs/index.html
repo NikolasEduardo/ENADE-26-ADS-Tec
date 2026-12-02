@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimativa independente de acertos do ENADE 2026 — ADS.">
+  <title>ENADE ADS 2026 — estimativa de acertos</title>
+  <style>
+    :root { --ink:#16233f; --muted:#65708a; --line:#dde4f1; --paper:#fff; --wash:#f5f8ff; --blue:#315bdb; --blue-dark:#203fa5; --cyan:#e7f5ff; --warning:#fff3d8; --warning-line:#edb64b; --green:#19815c; --shadow:0 16px 46px rgba(34, 57, 109, .10); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:linear-gradient(160deg,#eef4ff 0,#f8faff 32%,#fff 72%); font:16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, input { font:inherit; }
+    .shell { width:min(1120px,calc(100% - 32px)); margin:auto; }
+    header { padding:30px 0 22px; }
+    .eyebrow { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:var(--blue); font-weight:750; font-size:.82rem; letter-spacing:.09em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:9px; height:9px; border-radius:50%; background:#54c7b1; box-shadow:0 0 0 4px rgba(84,199,177,.18); }
+    h1 { margin:0; max-width:750px; font-size:clamp(2rem,5vw,3.75rem); line-height:1.04; letter-spacing:-.055em; }
+    .lede { max-width:680px; margin:14px 0 0; color:var(--muted); font-size:1.06rem; }
+    .notice { display:grid; grid-template-columns:auto 1fr; gap:14px; margin:10px 0 28px; padding:17px 19px; border:1px solid var(--warning-line); border-radius:15px; background:var(--warning); color:#624312; }
+    .notice svg { width:23px; height:23px; flex:none; }
+    .notice strong { display:block; color:#4b3109; }
+    .notice p { margin:3px 0 0; font-size:.92rem; }
+    .overview { display:grid; grid-template-columns:1.1fr 1.9fr; gap:18px; margin-bottom:26px; }
+    .card { background:rgba(255,255,255,.91); border:1px solid rgba(203,214,234,.88); border-radius:20px; box-shadow:var(--shadow); }
+    .progress { padding:22px; }
+    .progress-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+    .progress-top strong { font-size:1.07rem; }
+    .progress-top span { font-size:.9rem; color:var(--muted); }
+    .bar { overflow:hidden; height:10px; margin:17px 0 10px; border-radius:999px; background:#e5ebf6; }
+    .bar i { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#3d6de9,#55c8b2); transition:width .25s ease; }
+    .progress small { color:var(--muted); }
+    .results { display:grid; grid-template-columns:repeat(3,1fr); overflow:hidden; }
+    .result { padding:18px 20px; border-left:1px solid var(--line); }
+    .result:first-child { border-left:0; }
+    .result h2 { margin:0; font-size:.92rem; color:var(--muted); font-weight:650; }
+    .score { display:flex; align-items:baseline; gap:7px; margin:6px 0 4px; }
+    .score b { font-size:2.15rem; line-height:1; letter-spacing:-.06em; }
+    .score span { color:var(--muted); font-size:.9rem; }
+    .result p { margin:0; color:var(--green); font-size:.84rem; font-weight:700; }
+    .result p.empty { color:var(--muted); font-weight:500; }
+    .divergence { margin:0 0 26px; padding:22px; }
+    .divergence h2, .answers-head h2 { margin:0; font-size:1.22rem; letter-spacing:-.025em; }
+    .divergence > p { margin:5px 0 16px; color:var(--muted); font-size:.93rem; }
+    .differences { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .difference { padding:15px; border:1px solid #c9d9fb; border-radius:13px; background:var(--wash); }
+    .difference b { display:block; margin-bottom:6px; }
+    .answers { padding:24px; margin-bottom:22px; }
+    .answers-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:18px; }
+    .answers-head p { margin:5px 0 0; color:var(--muted); font-size:.93rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; }
+    button { border:0; border-radius:10px; padding:10px 13px; background:var(--blue); color:#fff; cursor:pointer; font-size:.9rem; font-weight:700; transition:transform .15s, background .15s; }
+    button:hover { background:var(--blue-dark); transform:translateY(-1px); }
+    button.secondary { border:1px solid var(--line); background:#fff; color:var(--ink); }
+    button.secondary:hover { background:#f4f7fc; }
+    .section-label { display:flex; align-items:center; gap:12px; margin:24px 0 11px; color:#3e4b67; font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .section-label::after { content:""; height:1px; flex:1; background:var(--line); }
+    .question-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+    .question { position:relative; padding:12px; min-width:0; border:1px solid var(--line); border-radius:13px; background:#fff; transition:border-color .15s, box-shadow .15s; }
+    .question:focus-within { border-color:#6d90ef; box-shadow:0 0 0 3px rgba(49,91,219,.12); }
+    .question.divergent { border-color:#e0b14e; background:#fffbef; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px; }
+    .q-number { font-weight:800; font-size:.93rem; }
+    .tag { border-radius:999px; padding:2px 6px; color:#7a580f; background:#fff0b9; font-size:.65rem; font-weight:800; }
+    .choices { display:flex; gap:4px; }
+    .choice { display:grid; place-items:center; width:100%; height:31px; border:1px solid #d9e1ee; border-radius:7px; color:#61708a; cursor:pointer; font-size:.83rem; font-weight:800; }
+    .choice input { position:absolute; opacity:0; pointer-events:none; }
+    .choice:has(input:checked) { border-color:var(--blue); background:var(--blue); color:white; }
+    .reference { display:flex; justify-content:space-between; gap:3px; margin-top:10px; padding-top:9px; border-top:1px solid #edf0f6; color:var(--muted); font-size:.67rem; }
+    .reference b { color:#3e4b67; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:19px; padding-top:17px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .dot { width:9px; height:9px; border-radius:50%; background:#f0bf51; }
+    details { margin:0 0 38px; padding:0 20px; }
+    summary { padding:17px 0; cursor:pointer; font-weight:750; }
+    .table-scroll { overflow-x:auto; padding-bottom:12px; }
+    table { width:100%; min-width:600px; border-collapse:collapse; font-size:.9rem; }
+    th,td { padding:10px 11px; border-bottom:1px solid var(--line); text-align:center; }
+    th { color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+    th:first-child, td:first-child { text-align:left; }
+    tr.divergent-row { background:#fffbef; }
+    footer { padding:0 0 34px; color:#78839a; font-size:.82rem; text-align:center; }
+    .sr-only { position:absolute; overflow:hidden; width:1px; height:1px; clip:rect(0,0,0,0); white-space:nowrap; }
+    @media (max-width:760px) { .shell { width:min(100% - 22px,620px); } header { padding-top:24px; } .overview { grid-template-columns:1fr; } .results { grid-template-columns:repeat(3,1fr); } .result { padding:14px 12px; } .score b { font-size:1.65rem; } .answers { padding:18px 13px; } .answers-head { display:block; } .actions { margin-top:15px; } .question-grid { grid-template-columns:repeat(3,1fr); } .differences { grid-template-columns:1fr; } }
+    @media (max-width:390px) { .results { grid-template-columns:1fr; } .result { border-left:0; border-top:1px solid var(--line); } .result:first-child { border-top:0; } .question-grid { grid-template-columns:repeat(2,1fr); } }
+    @media print { body { background:#fff; } .actions, .notice { display:none; } .card { box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">ENADE 2026 · Análise e Desenvolvimento de Sistemas</p>
+      <h1>Uma estimativa, não um gabarito.</h1>
+      <p class="lede">Preencha as alternativas que você marcou na prova de 29/11 e compare sua estimativa em três avaliações independentes por IA.</p>
+    </header>
+
+    <section class="notice" aria-label="Aviso importante">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 2.5 18a2 2 0 0 0 1.75 3h15.5a2 2 0 0 0 1.75-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div><strong>Importante: são estimativas produzidas por IA.</strong><p>As IAs podem interpretar uma questão de forma incorreta. Este resultado não é gabarito oficial, não representa a nota e não confirma a quantidade final de acertos. Use apenas como referência para conversar e revisar a prova.</p></div>
+    </section>
+
+    <section class="overview" aria-label="Resumo da estimativa">
+      <div class="card progress"><div class="progress-top"><strong>Seu preenchimento</strong><span id="progressText">0 de 45</span></div><div class="bar" aria-hidden="true"><i id="progressBar"></i></div><small>As respostas ficam somente neste navegador.</small></div>
+      <div class="card results" aria-live="polite">
+        <article class="result"><h2>ChatGPT</h2><div class="score"><b id="chatgptScore">—</b><span>/ 45</span></div><p id="chatgptSub" class="empty">Preencha para calcular</p></article>
+        <article class="result"><h2>Gemini</h2><div class="score"><b id="geminiScore">—</b><span>/ 45</span></div><p id="geminiSub" class="empty">Preencha para calcular</p></article>
+        <article class="result"><h2>Claude</h2><div class="score"><b id="claudeScore">—</b><span>/ 45</span></div><p id="claudeSub" class="empty">Preencha para calcular</p></article>
+      </div>
+    </section>
+
+    <section class="card divergence" aria-labelledby="dif-title">
+      <h2 id="dif-title">As avaliações só divergem em duas questões</h2>
+      <p>Nas outras 43 questões, ChatGPT, Gemini e Claude indicaram a mesma alternativa estimada.</p>
+      <div class="differences"><div class="difference"><b>Q12 · Economia circular</b>ChatGPT: <strong>D</strong> · Gemini: <strong>A</strong> · Claude: <strong>A</strong></div><div class="difference"><b>Q41 · Conversão decimal para binário</b>ChatGPT: <strong>B</strong> · Gemini: <strong>A</strong> · Claude: <strong>B</strong></div></div>
+    </section>
+
+    <section class="card answers" aria-labelledby="answers-title">
+      <div class="answers-head"><div><h2 id="answers-title">Suas alternativas</h2><p>Selecione uma alternativa por questão. Você pode voltar e trocar quando quiser.</p></div><div class="actions"><button class="secondary" type="button" id="clear">Limpar respostas</button><button type="button" id="copy">Copiar link do site</button></div></div>
+      <form id="answerForm"><div id="questionLists"></div></form>
+      <div class="legend"><span><i class="dot"></i> Questão com divergência entre as IAs</span><span>Referências abaixo de cada questão são estimativas, não gabarito.</span></div>
+    </section>
+
+    <details class="card"><summary>Ver a tabela completa de referências de IA</summary><div class="table-scroll"><table><thead><tr><th>Questão</th><th>ChatGPT</th><th>Gemini</th><th>Claude</th></tr></thead><tbody id="referenceTable"></tbody></table></div></details>
+    <footer>Ferramenta independente e estática — sem conta, sem servidor e sem coleta de respostas.</footer>
+  </main>
+  <script>
+    const base = ['C','A','A','B','A','D','D','C','A','B','B','D','B','B','C','A','D','C','A','D','B','B','A','C','D','A','C','D','A','C','C','A','D','C','D','D','B','C','A','B','B','C','C','D','B'];
+    const references = {
+      'ChatGPT': base,
+      'Gemini': base.map((a,i) => i === 11 || i === 40 ? 'A' : a),
+      'Claude': base.map((a,i) => i === 11 ? 'A' : a)
+    };
+    const names = ['ChatGPT','Gemini','Claude'];
+    const saved = JSON.parse(localStorage.getItem('enade-ads-2026-answers') || '{}');
+    const choices = ['A','B','C','D'];
+    const qRoot = document.querySelector('#questionLists');
+    const table = document.querySelector('#referenceTable');
+    const fragment = document.createDocumentFragment();
+    const tableFragment = document.createDocumentFragment();
+
+    function questionCard(index) {
+      const n = index + 1, divergent = n === 12 || n === 41;
+      const el = document.createElement('div'); el.className = `question${divergent ? ' divergent' : ''}`;
+      el.innerHTML = `<div class="q-head"><span class="q-number">Q${String(n).padStart(2,'0')}</span>${divergent ? '<span class="tag">diverge</span>' : ''}</div><div class="choices">${choices.map(letter => `<label class="choice"><input type="radio" name="q${n}" value="${letter}" ${saved[n] === letter ? 'checked' : ''}><span>${letter}</span></label>`).join('')}</div><div class="reference"><span>C <b>${references.ChatGPT[index]}</b></span><span>G <b>${references.Gemini[index]}</b></span><span>Cl <b>${references.Claude[index]}</b></span></div>`;
+      return el;
+    }
+    [[0,15,'Formação Geral · Q1–15'],[15,45,'Componente Específico · Q16–45']].forEach(([from,to,label]) => {
+      const section = document.createElement('section');
+      section.innerHTML = `<p class="section-label">${label}</p><div class="question-grid"></div>`;
+      for(let i=from;i<to;i++) section.querySelector('.question-grid').append(questionCard(i));
+      fragment.append(section);
+    });
+    qRoot.append(fragment);
+    for(let i=0;i<45;i++) { const n=i+1, differs=n===12||n===41; const tr=document.createElement('tr'); tr.className=differs?'divergent-row':''; tr.innerHTML=`<td>Q${String(n).padStart(2,'0')}${differs?' · diverge':''}</td>${names.map(name=>`<td>${references[name][i]}</td>`).join('')}`; tableFragment.append(tr); }
+    table.append(tableFragment);
+
+    function getAnswers() { const output={}; document.querySelectorAll('input:checked').forEach(input => output[input.name.slice(1)] = input.value); return output; }
+    function update() {
+      const answers=getAnswers(), count=Object.keys(answers).length;
+      localStorage.setItem('enade-ads-2026-answers', JSON.stringify(answers));
+      document.querySelector('#progressText').textContent=`${count} de 45`;
+      document.querySelector('#progressBar').style.width=`${count/45*100}%`;
+      names.forEach(name => { const correct=Object.entries(answers).filter(([n,value])=>references[name][Number(n)-1]===value).length; const score=document.querySelector(`#${name.toLowerCase()}Score`), sub=document.querySelector(`#${name.toLowerCase()}Sub`); score.textContent=count ? correct : '—'; if(count){ const pct=(correct/count*100).toLocaleString('pt-BR',{maximumFractionDigits:1}); sub.textContent=`${correct} acertos em ${count} respondidas · ${pct}%`; sub.className=''; } else { sub.textContent='Preencha para calcular'; sub.className='empty'; }});
+    }
+    document.querySelector('#answerForm').addEventListener('change', update);
+    document.querySelector('#clear').addEventListener('click', () => { if(confirm('Limpar todas as respostas preenchidas?')) { document.querySelector('#answerForm').reset(); localStorage.removeItem('enade-ads-2026-answers'); update(); } });
+    document.querySelector('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); const b=document.querySelector('#copy'); const old=b.textContent; b.textContent='Link copiado!'; setTimeout(()=>b.textContent=old,1800); } catch { prompt('Copie este link:', location.href); } });
+    update();
+  </script>
+</body>
+</html>
