@@ -6,15 +6,11 @@ Uma ferramenta simples para estimar a quantidade de acertos no ENADE 2026 de An�
 
 ## Como usar
 
-1. Abra o site e marque as alternativas que você escolheu na prova.
+1. Abra o site [Gabarito ENADE por IA](https://nikolaseduardo.github.io/ENADE-26-ADS-Tec/outputs/index.html) e marque as alternativas que você escolheu na prova.
 2. Veja a estimativa de acertos de cada uma das três avaliações.
 3. Confira com atenção as questões 12 e 41, nas quais as IAs divergiram.
 
 O site é estático, não exige conta e mantém as respostas apenas no navegador de quem o utiliza.
-
-## Publicar no GitHub Pages
-
-No repositório, acesse **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`, depois salve. O link público aparecerá nessa mesma tela.
 
 ## Tecnologias
 
